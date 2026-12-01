@@ -1,0 +1,36 @@
+@SecureAPI_JWT_HostAddress = http://localhost:5022
+
+### Inscription
+POST {{SecureAPI_JWT_HostAddress}}/api/Auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Ali",
+  "lastName": "Triki",
+  "username": "userali",
+  "email": "ali@gmail.com",
+  "password": "Ali_triki2023"
+}
+
+### Connexion (récupérer le token)
+POST {{SecureAPI_JWT_HostAddress}}/api/Auth/token
+Content-Type: application/json
+
+{
+  "email": "ali@gmail.com",
+  "password": "Ali_triki2023"
+}
+
+### Ajouter le rôle admin à un utilisateur (remplacer userId)
+POST {{SecureAPI_JWT_HostAddress}}/api/Auth/addrole
+Content-Type: application/json
+
+{
+  "userId": "REMPLACER_PAR_USER_ID",
+  "role": "admin"
+}
+
+### Endpoint protégé (remplacer le token)
+GET {{SecureAPI_JWT_HostAddress}}/WeatherForecast
+Accept: application/json
+Authorization: Bearer REMPLACER_PAR_TOKEN
